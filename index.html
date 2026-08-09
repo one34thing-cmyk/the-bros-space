@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Bros Space — Get Found, Trusted, Contacted, Booked & Reviewed</title>
+<meta name="description" content="The Bros Space helps local businesses grow through Digital Marketing, AI Automation, Google Business Profile Optimization, and Professional Business Websites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B1220;
+    --ink-soft:#141F33;
+    --paper:#F2F3EF;
+    --paper-raise:#FFFFFF;
+    --teal:#17A398;
+    --teal-bright:#2BD9C4;
+    --coral:#FF6B4A;
+    --slate:#4B5566;
+    --slate-light:#8890A0;
+    --line:#DADCD4;
+    --line-dark:#26324A;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --maxw: 1180px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+  section{position:relative;}
+
+  h1,h2,h3,h4{font-family:var(--display); margin:0; letter-spacing:-0.01em;}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--teal);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:16px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px; background:var(--teal);
+    display:inline-block;
+  }
+
+  :focus-visible{
+    outline:2px solid var(--coral);
+    outline-offset:3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(242,243,239,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{
+    font-family:var(--display); font-weight:700; font-size:19px;
+    display:flex; align-items:center; gap:9px; text-decoration:none; color:var(--ink);
+  }
+  .brand .dot{
+    width:9px; height:9px; border-radius:2px; background:var(--coral);
+    transform:rotate(45deg);
+    flex:none;
+  }
+  .nav-links{display:flex; gap:30px; list-style:none; margin:0; padding:0;}
+  .nav-links a{
+    text-decoration:none; font-size:14.5px; font-weight:500; color:var(--slate);
+    position:relative; padding:4px 0;
+  }
+  .nav-links a:hover{color:var(--ink);}
+  .nav-cta{
+    background:var(--ink); color:var(--paper); text-decoration:none;
+    padding:10px 18px; border-radius:100px; font-size:14px; font-weight:600;
+    transition:background .2s ease, transform .2s ease;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--teal); transform:translateY(-1px);}
+  .nav-toggle{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--ink);
+    color:var(--paper);
+    padding:96px 0 0;
+    overflow:hidden;
+    position:relative;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(600px 340px at 82% -10%, rgba(43,217,196,0.22), transparent 60%),
+      radial-gradient(500px 300px at 8% 110%, rgba(255,107,74,0.14), transparent 60%);
+    pointer-events:none;
+  }
+  .hero-inner{position:relative; z-index:1;}
+  .hero-tag{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--teal-bright);
+    display:inline-flex; align-items:center; gap:10px;
+    border:1px solid var(--line-dark); padding:7px 14px; border-radius:100px;
+    margin-bottom:28px;
+  }
+  .hero-tag .blip{width:6px; height:6px; border-radius:50%; background:var(--teal-bright); animation:blip 1.8s ease-in-out infinite;}
+  @keyframes blip{0%,100%{opacity:1;}50%{opacity:.25;}}
+
+  h1.hero-title{
+    font-size:clamp(38px, 5.6vw, 74px);
+    line-height:1.03;
+    font-weight:700;
+    max-width:920px;
+    letter-spacing:-0.02em;
+  }
+  h1.hero-title em{
+    font-style:normal; color:var(--teal-bright);
+  }
+  .hero-sub{
+    font-size:clamp(16px, 1.6vw, 19px);
+    color:#C4CADA;
+    max-width:620px;
+    margin:26px 0 40px;
+    font-weight:400;
+  }
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:64px;}
+  .btn{
+    font-family:var(--body); font-weight:600; font-size:15px;
+    padding:14px 26px; border-radius:100px; text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .2s ease, background .2s ease, color .2s ease, box-shadow .2s ease;
+    border:1px solid transparent;
+    cursor:pointer;
+  }
+  .btn-primary{background:var(--coral); color:#12100E;}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 24px -8px rgba(255,107,74,.55);}
+  .btn-ghost{border-color:var(--line-dark); color:var(--paper);}
+  .btn-ghost:hover{border-color:var(--teal-bright); color:var(--teal-bright);}
+  .btn-dark{background:var(--ink); color:var(--paper);}
+  .btn-dark:hover{background:var(--teal); transform:translateY(-2px);}
+
+  .client-strip{
+    border-top:1px solid var(--line-dark);
+    padding:22px 0;
+    display:flex; align-items:center; gap:22px; flex-wrap:wrap;
+    font-family:var(--mono); font-size:12.5px; letter-spacing:.05em; color:var(--slate-light);
+  }
+  .client-strip .lbl{color:var(--teal-bright); text-transform:uppercase; letter-spacing:.14em;}
+  .client-strip .sep{color:var(--line-dark);}
+
+  /* ---------- PIPELINE (signature element) ---------- */
+  .pipeline{
+    margin-top:56px;
+    border-top:1px solid var(--line-dark);
+    position:relative;
+    z-index:1;
+  }
+  .pipeline-row{
+    display:grid;
+    grid-template-columns:repeat(5, 1fr);
+  }
+  .pipeline-step{
+    padding:26px 20px 30px;
+    border-right:1px solid var(--line-dark);
+    position:relative;
+  }
+  .pipeline-step:last-child{border-right:none;}
+  .pipeline-step .pnum{
+    font-family:var(--mono); font-size:11.5px; color:var(--slate-light);
+    margin-bottom:14px; display:block;
+  }
+  .pipeline-step h4{
+    font-size:16.5px; color:var(--paper); font-weight:600; margin-bottom:8px;
+  }
+  .pipeline-step p{
+    font-size:13px; color:var(--slate-light); margin:0; line-height:1.5;
+  }
+  .pipeline-track{
+    position:absolute; top:0; left:0; height:2px; width:100%;
+    background:linear-gradient(90deg, var(--teal-bright), var(--coral));
+    transform-origin:left;
+    animation:trackgrow 3.2s ease-in-out infinite;
+  }
+  @keyframes trackgrow{
+    0%{transform:scaleX(0.02);}
+    45%{transform:scaleX(1);}
+    70%{transform:scaleX(1);}
+    100%{transform:scaleX(0.02); transform-origin:right;}
+  }
+
+  @media(max-width:900px){
+    .pipeline-row{grid-template-columns:1fr 1fr;}
+    .pipeline-step:nth-child(2){border-right:none;}
+  }
+  @media(max-width:560px){
+    .pipeline-row{grid-template-columns:1fr;}
+    .pipeline-step{border-right:none; border-bottom:1px solid var(--line-dark);}
+  }
+
+  /* ---------- SECTION generic ---------- */
+  .section{padding:110px 0;}
+  .section-tight{padding:70px 0;}
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end; gap:40px;
+    margin-bottom:56px; flex-wrap:wrap;
+  }
+  .section-head h2{font-size:clamp(30px,3.6vw,46px); max-width:640px;}
+  .section-head .lead{max-width:380px; color:var(--slate); font-size:15.5px; padding-bottom:4px;}
+
+  .dark{background:var(--ink); color:var(--paper);}
+  .dark .eyebrow{color:var(--teal-bright);}
+  .dark .section-head .lead{color:var(--slate-light);}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:start;
+  }
+  .about-copy p{
+    font-size:17px; color:var(--slate); margin:0 0 18px; max-width:520px;
+  }
+  .about-stats{
+    display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line);
+    border:1px solid var(--line); margin-top:8px;
+  }
+  .about-stats div{
+    background:var(--paper-raise); padding:22px 20px;
+  }
+  .about-stats strong{
+    display:block; font-family:var(--display); font-size:28px; margin-bottom:4px;
+  }
+  .about-stats span{font-size:13px; color:var(--slate);}
+
+  .about-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:0;}
+  .about-list li{
+    display:flex; gap:14px; padding:18px 0; border-top:1px solid var(--line);
+    font-size:15px; color:var(--ink);
+  }
+  .about-list li:last-child{border-bottom:1px solid var(--line);}
+  .about-list .mark{
+    font-family:var(--mono); color:var(--teal); flex:none; font-size:13px; padding-top:2px;
+  }
+
+  /* ---------- WHAT WE DO ---------- */
+  .do-grid{
+    display:grid; grid-template-columns:1.1fr 1fr; gap:1px; background:var(--line-dark);
+    border:1px solid var(--line-dark);
+  }
+  .do-card{background:var(--ink-soft); padding:36px 34px;}
+  .do-card h3{
+    font-size:14px; text-transform:uppercase; letter-spacing:.1em;
+    color:var(--teal-bright); margin-bottom:22px; font-family:var(--mono); font-weight:500;
+  }
+  .do-card ul{list-style:none; margin:0; padding:0;}
+  .do-card li{
+    padding:13px 0; border-top:1px solid var(--line-dark);
+    font-size:16.5px; color:var(--paper);
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+  }
+  .do-card li:first-child{border-top:none;}
+  .do-card li .go{color:var(--slate-light); font-family:var(--mono); font-size:13px;}
+
+  /* ---------- SERVICES ---------- */
+  .svc-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  .svc-card{
+    background:var(--paper-raise); padding:32px 28px 26px;
+    display:flex; flex-direction:column;
+  }
+  .svc-index{
+    font-family:var(--mono); font-size:12px; color:var(--teal); margin-bottom:22px;
+  }
+  .svc-card h3{font-size:21px; margin-bottom:14px;}
+  .svc-card p.svc-desc{font-size:14px; color:var(--slate); margin:0 0 20px; min-height:0;}
+  .svc-card ul{list-style:none; margin:0; padding:0; margin-top:auto;}
+  .svc-card li{
+    font-size:14px; color:var(--ink); padding:9px 0; border-top:1px solid var(--line);
+    display:flex; align-items:baseline; gap:9px;
+  }
+  .svc-card li:before{content:"—"; color:var(--coral); font-family:var(--mono); flex:none;}
+
+  /* ---------- WHY CHOOSE ---------- */
+  .why-band{
+    display:grid; grid-template-columns:repeat(6,1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .why-band div{
+    padding:34px 18px; text-align:center; border-right:1px solid var(--line);
+    font-family:var(--display); font-size:15px; font-weight:600;
+  }
+  .why-band div:last-child{border-right:none;}
+  .why-band div span{
+    display:block; font-family:var(--mono); font-weight:400; font-size:11.5px; color:var(--slate-light);
+    margin-top:6px; text-transform:uppercase; letter-spacing:.08em;
+  }
+  @media(max-width:900px){.why-band{grid-template-columns:repeat(3,1fr);} .why-band div:nth-child(3){border-right:none;}}
+  @media(max-width:560px){.why-band{grid-template-columns:repeat(2,1fr);} .why-band div:nth-child(2n){border-right:none;}}
+
+  /* ---------- TEAM ---------- */
+  .team-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:34px;
+  }
+  .team-card{
+    background:var(--paper-raise); border:1px solid var(--line);
+  }
+  .team-photo{
+    aspect-ratio:4/5; overflow:hidden; background:var(--ink);
+  }
+  .team-photo img{width:100%; height:100%; object-fit:cover; object-position:top center; filter:grayscale(45%) contrast(1.02); transition:filter .4s ease, transform .5s ease;}
+  .team-card:hover .team-photo img{filter:grayscale(0%); transform:scale(1.03);}
+  .team-body{padding:22px 22px 26px;}
+  .team-body .role{
+    font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.09em;
+    color:var(--teal); margin-bottom:8px;
+  }
+  .team-body h3{font-size:21px; margin-bottom:4px;}
+  .team-body .loc{font-size:13px; color:var(--slate-light); margin-bottom:14px; font-family:var(--mono);}
+  .team-body p.bio{font-size:14.5px; color:var(--slate); margin:0;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{
+    display:grid; grid-template-columns:1.15fr 1fr; gap:1px;
+    background:var(--line-dark); border:1px solid var(--line-dark);
+  }
+  .contact-form{background:var(--ink-soft); padding:44px;}
+  .contact-side{background:var(--ink); padding:44px;}
+  .field{margin-bottom:20px;}
+  .field label{
+    display:block; font-family:var(--mono); font-size:11.5px; text-transform:uppercase;
+    letter-spacing:.08em; color:var(--slate-light); margin-bottom:8px;
+  }
+  .field input, .field textarea{
+    width:100%; background:transparent; border:1px solid var(--line-dark);
+    color:var(--paper); font-family:var(--body); font-size:15px; padding:13px 14px;
+    border-radius:4px;
+  }
+  .field input:focus, .field textarea:focus{border-color:var(--teal-bright); outline:none;}
+  .field textarea{resize:vertical; min-height:100px;}
+  .contact-side h3{color:var(--paper); font-size:13px; text-transform:uppercase; letter-spacing:.09em; font-family:var(--mono); font-weight:500; color:var(--teal-bright); margin-bottom:16px;}
+  .contact-block{margin-bottom:34px;}
+  .contact-block:last-child{margin-bottom:0;}
+  .contact-block a, .contact-block div.line{
+    display:block; color:var(--paper); text-decoration:none; font-size:16px; margin-bottom:6px;
+  }
+  .contact-block a:hover{color:var(--teal-bright);}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink); border-top:1px solid var(--line-dark); padding:56px 0 30px; color:var(--slate-light);}
+  .footer-grid{
+    display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px; padding-bottom:40px; border-bottom:1px solid var(--line-dark);
+  }
+  .footer-brand{font-family:var(--display); font-weight:700; font-size:20px; color:var(--paper); margin-bottom:14px; display:flex; align-items:center; gap:9px;}
+  .footer-brand .dot{width:9px; height:9px; background:var(--coral); transform:rotate(45deg); flex:none;}
+  .footer-grid p{font-size:14px; max-width:320px; line-height:1.6;}
+  .footer-col h4{font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:.09em; color:var(--teal-bright); font-weight:500; margin-bottom:16px;}
+  .footer-col a, .footer-col div{display:block; color:var(--slate-light); text-decoration:none; font-size:14.5px; margin-bottom:10px;}
+  .footer-col a:hover{color:var(--paper);}
+  .footer-bottom{display:flex; justify-content:space-between; align-items:center; padding-top:26px; font-size:13px; flex-wrap:wrap; gap:10px;}
+
+  @media(max-width:900px){
+    .about-grid, .do-grid, .contact-grid{grid-template-columns:1fr;}
+    .svc-grid{grid-template-columns:repeat(2,1fr);}
+    .team-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr; gap:26px;}
+  }
+  @media(max-width:700px){
+    .svc-grid{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+    .section{padding:72px 0;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand"><span class="dot"></span>The Bros Space</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Get a Free Consultation</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-inner">
+    <div class="hero-tag"><span class="blip"></span> Digital Marketing · AI Automation · Websites</div>
+    <h1 class="hero-title">Helping local businesses get <em>found</em>, trusted, contacted, booked &amp; reviewed.</h1>
+    <p class="hero-sub">We grow businesses through Digital Marketing, AI Automation, Google Business Profile Optimization, and Professional Business Websites — built as one connected system, not five separate vendors.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn btn-primary">Get a Free Consultation</a>
+      <a href="#services" class="btn btn-ghost">See What We Do</a>
+    </div>
+  </div>
+
+  <div class="wrap client-strip">
+    <span class="lbl">Clients across</span>
+    <span>India</span><span class="sep">/</span>
+    <span>USA</span><span class="sep">/</span>
+    <span>Europe</span><span class="sep">/</span>
+    <span>Saudi Arabia</span><span class="sep">/</span>
+    <span>Dubai</span><span class="sep">/</span>
+    <span>Singapore</span>
+  </div>
+
+  <div class="pipeline">
+    <div class="pipeline-track"></div>
+    <div class="wrap" style="padding:0;">
+      <div class="pipeline-row">
+        <div class="pipeline-step">
+          <span class="pnum">01 — DISCOVER</span>
+          <h4>Get Found</h4>
+          <p>Google Business Profile, local SEO and search visibility so customers find you first.</p>
+        </div>
+        <div class="pipeline-step">
+          <span class="pnum">02 — CONVERT</span>
+          <h4>Build Trust</h4>
+          <p>Clear photos, service descriptions and a website that explains why you're the right choice.</p>
+        </div>
+        <div class="pipeline-step">
+          <span class="pnum">03 — RESPOND</span>
+          <h4>Get Contacted</h4>
+          <p>Follow-up automation and chat systems so missed calls and messages don't disappear.</p>
+        </div>
+        <div class="pipeline-step">
+          <span class="pnum">04 — GROW</span>
+          <h4>Get Booked</h4>
+          <p>Booking links, ad campaigns and lifecycle emails that turn interest into appointments.</p>
+        </div>
+        <div class="pipeline-step">
+          <span class="pnum">05 — COMPOUND</span>
+          <h4>Get Reviewed</h4>
+          <p>Review systems that turn happy customers into your strongest source of new ones.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">About Us</div>
+        <h2>A small team that builds<br>the systems behind growth.</h2>
+      </div>
+      <p class="lead">We're a three-person studio that pairs hands-on marketing with AI automation — small enough to know your business, sharp enough to run it like an agency ten times our size.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <p>The Bros Space exists because most local businesses are losing customers not from a lack of demand, but from gaps that are entirely fixable: a Google Business Profile with outdated hours, a website nobody can navigate on a phone, a missed call that never gets a follow-up text.</p>
+        <p>We close those gaps — then build the automation and marketing on top that keeps new customers coming in.</p>
+        <div class="about-stats">
+          <div><strong>3</strong><span>Founders, one system</span></div>
+          <div><strong>6</strong><span>Regions served</span></div>
+          <div><strong>15+</strong><span>Services under one roof</span></div>
+          <div><strong>1</strong><span>Point of contact</span></div>
+        </div>
+      </div>
+      <ul class="about-list reveal">
+        <li><span class="mark">01</span> Optimize Google Business Profile</li>
+        <li><span class="mark">02</span> Update photos &amp; service descriptions</li>
+        <li><span class="mark">03</span> Fix opening hours &amp; booking links</li>
+        <li><span class="mark">04</span> Improve review collection systems</li>
+        <li><span class="mark">05</span> Make websites easier to understand</li>
+        <li><span class="mark">06</span> Set up follow-ups for missed calls &amp; old customers</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section dark" id="what-we-do">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">What We Do</div>
+        <h2>Two sides of the same job.</h2>
+      </div>
+      <p class="lead">Everything we do serves one outcome: more of the right customers finding you, and fewer of them slipping away.</p>
+    </div>
+    <div class="do-grid reveal">
+      <div class="do-card">
+        <h3>For every local business</h3>
+        <ul>
+          <li>Get Found <span class="go">search &amp; maps</span></li>
+          <li>Build Trust <span class="go">profile &amp; site</span></li>
+          <li>Get Contacted <span class="go">automation</span></li>
+          <li>Get More Bookings <span class="go">conversion</span></li>
+          <li>Collect More Reviews <span class="go">reputation</span></li>
+        </ul>
+      </div>
+      <div class="do-card">
+        <h3>Behind the scenes</h3>
+        <ul>
+          <li>Optimize Google Business Profile</li>
+          <li>Update Photos &amp; Descriptions</li>
+          <li>Fix Opening Hours &amp; Booking Links</li>
+          <li>Improve Review Systems</li>
+          <li>Simplify Website Messaging</li>
+          <li>Automate Follow-Ups</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Our Services</div>
+        <h2>Five disciplines, one connected engine.</h2>
+      </div>
+      <p class="lead">Pick one, or let us run the full stack — marketing, websites, tracking and automation working from the same data.</p>
+    </div>
+
+    <div class="svc-grid reveal">
+      <div class="svc-card">
+        <span class="svc-index">01</span>
+        <h3>Digital Marketing</h3>
+        <p class="svc-desc">Paid, organic and messaging channels that put you in front of the right customer at the right moment.</p>
+        <ul>
+          <li>Google Ads &amp; Meta Ads</li>
+          <li>Facebook &amp; Instagram Marketing</li>
+          <li>WhatsApp &amp; TikTok Marketing</li>
+          <li>YouTube Marketing, SEO &amp; Ads</li>
+          <li>Email Marketing</li>
+          <li>Influencer Research &amp; Lead Generation</li>
+        </ul>
+      </div>
+
+      <div class="svc-card">
+        <span class="svc-index">02</span>
+        <h3>Professional Business Websites</h3>
+        <p class="svc-desc">Fast, modern, SEO-friendly websites that build trust and turn visitors into leads.</p>
+        <ul>
+          <li>WordPress Website Creation</li>
+          <li>Shopify</li>
+          <li>Klaviyo</li>
+          <li>Website SEO</li>
+          <li>Landing Pages</li>
+        </ul>
+      </div>
+
+      <div class="svc-card">
+        <span class="svc-index">03</span>
+        <h3>Analytics &amp; Tracking</h3>
+        <p class="svc-desc">Clean, accurate data so every marketing decision is backed by what's actually working.</p>
+        <ul>
+          <li>Web Analytics</li>
+          <li>Google Search Console</li>
+          <li>GA4 &amp; GTM4</li>
+          <li>Pixel &amp; Conversion API Setup</li>
+        </ul>
+      </div>
+
+      <div class="svc-card">
+        <span class="svc-index">04</span>
+        <h3>AI &amp; Automation</h3>
+        <p class="svc-desc">Systems that respond to customers instantly and keep working after hours.</p>
+        <ul>
+          <li>AI Workflows &amp; AI Agents</li>
+          <li>MCP &amp; RAG</li>
+          <li>n8n Automation</li>
+          <li>Lifecycle Emails</li>
+          <li>Chatbot Marketing &amp; Automation</li>
+        </ul>
+      </div>
+
+      <div class="svc-card">
+        <span class="svc-index">05</span>
+        <h3>Creative Design</h3>
+        <p class="svc-desc">Visuals that keep your brand consistent across every channel you show up on.</p>
+        <ul>
+          <li>Canva Design</li>
+        </ul>
+      </div>
+
+      <div class="svc-card" style="justify-content:center; align-items:flex-start;">
+        <span class="svc-index">06</span>
+        <h3>Not sure where to start?</h3>
+        <p class="svc-desc">Tell us what's slowing your business down and we'll map the fastest path to more customers — no obligation.</p>
+        <a href="#contact" class="btn btn-dark" style="margin-top:6px;">Get a Free Consultation</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight" style="background:var(--paper-raise); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="wrap reveal">
+    <div class="eyebrow">Why Choose The Bros Space</div>
+  </div>
+  <div class="why-band reveal">
+    <div>Get Found <span>Visibility</span></div>
+    <div>Build Trust <span>Reputation</span></div>
+    <div>Generate Leads <span>Pipeline</span></div>
+    <div>Save Time <span>Automation</span></div>
+    <div>More Bookings <span>Conversion</span></div>
+    <div>Grow Faster <span>Momentum</span></div>
+  </div>
+</section>
+
+<section class="section" id="team">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Meet the Team</div>
+        <h2>Three founders, three disciplines.</h2>
+      </div>
+      <p class="lead">Working across three countries and one shared playbook, so every client gets marketing, automation and strategy from people who talk to each other daily.</p>
+    </div>
+
+    <div class="team-grid reveal">
+      <div class="team-card">
+        <div class="team-photo"><img src="assets/mahfuzur.jpg" alt="Portrait of Md Mahfuzur Rahaman"></div>
+        <div class="team-body">
+          <div class="role">Chief Executive Officer</div>
+          <h3>Md Mahfuzur Rahaman</h3>
+          <div class="loc">India</div>
+          <p class="bio">Building AI systems that save businesses time and generate more customers.</p>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-photo"><img src="assets/anan.jpg" alt="Portrait of Anan Jame"></div>
+        <div class="team-body">
+          <div class="role">Co-Founder &amp; AI Automation Specialist</div>
+          <h3>Anan Jame</h3>
+          <div class="loc">Sri Lanka</div>
+          <p class="bio">Helping local businesses grow using Google SEO, Ads and Automation.</p>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-photo"><img src="assets/faisal.jpg" alt="Portrait of Md Faisal Mire"></div>
+        <div class="team-body">
+          <div class="role">Sales &amp; Digital Marketing Strategist</div>
+          <h3>Md Faisal Mire</h3>
+          <div class="loc">Bangladesh</div>
+          <p class="bio">Helping local businesses grow using sales, marketing, Google SEO, Ads and Automation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section dark" id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Contact Us</div>
+        <h2>Tell us about your business.</h2>
+      </div>
+      <p class="lead">One message gets you a real conversation with the team — no forms that disappear into a void.</p>
+    </div>
+
+    <div class="contact-grid reveal">
+      <form class="contact-form" id="contactForm">
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" placeholder="Your name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" placeholder="you@business.com" required>
+        </div>
+        <div class="field">
+          <label for="business">Business name</label>
+          <input id="business" name="business" type="text" placeholder="Your business">
+        </div>
+        <div class="field">
+          <label for="message">What do you need help with?</label>
+          <textarea id="message" name="message" placeholder="Tell us a bit about your goals"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Send Message</button>
+        <p id="formNote" style="font-size:13px; color:var(--slate-light); margin-top:14px;"></p>
+      </form>
+
+      <div class="contact-side">
+        <div class="contact-block">
+          <h3>Call Us</h3>
+          <a href="tel:+8801568576575">+880 1568-576575</a>
+          <a href="tel:+966563650375">+966 563-650375</a>
+        </div>
+        <div class="contact-block">
+          <h3>Email</h3>
+          <a href="mailto:mahfuzscalewise@gmail.com">mahfuzscalewise@gmail.com</a>
+          <a href="mailto:faisalscalewise@gmail.com">faisalscalewise@gmail.com</a>
+        </div>
+        <div class="contact-block">
+          <h3>Our Locations</h3>
+          <div class="line">India, Asia</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="dot"></span>The Bros Space</div>
+        <p>Helping businesses grow through Digital Marketing, AI Automation, Google Business Optimization, and Professional Business Websites.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Email</h4>
+        <a href="mailto:mahfuzscalewise@gmail.com">mahfuzscalewise@gmail.com</a>
+        <a href="mailto:faisalscalewise@gmail.com">faisalscalewise@gmail.com</a>
+      </div>
+      <div class="footer-col">
+        <h4>Locations &amp; Phone</h4>
+        <div>India, Asia</div>
+        <a href="tel:+8801568576575">+880 1568-576575</a>
+        <a href="tel:+966563650375">+966 563-650375</a>
+      </div>
+    </div>
+    <div class="footer-bottom wrap" style="padding-left:0; padding-right:0;">
+      <span>© <span id="year"></span> The Bros Space. All rights reserved.</span>
+      <span>Get Found · Trusted · Contacted · Booked · Reviewed</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(el=>io.observe(el));
+
+  // contact form (static-site friendly: no backend, opens mail client)
+  const form = document.getElementById('contactForm');
+  const note = document.getElementById('formNote');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const business = document.getElementById('business').value.trim();
+    const message = document.getElementById('message').value.trim();
+    const subject = encodeURIComponent('New enquiry from ' + (business || name || 'website'));
+    const body = encodeURIComponent(
+      'Name: ' + name + '\n' +
+      'Email: ' + email + '\n' +
+      'Business: ' + business + '\n\n' +
+      message
+    );
+    window.location.href = 'mailto:mahfuzscalewise@gmail.com?subject=' + subject + '&body=' + body;
+    note.textContent = 'Opening your email client to send this message…';
+  });
+</script>
+
+</body>
+</html>
